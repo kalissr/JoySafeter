@@ -1,0 +1,11 @@
+# Autonomous Loop Tools
+- autonomous_loop(): Main control loop — take task, execute, report.
+- goal_planner(): Score goals by impact/confidence/reversibility/urgency.
+- task_graph_builder(): Build dependency graph from planned goals.
+- kernel_advisor(): Analyze 10+ runtime JSONs, generate change proposals.
+- change_planner(task): Queue task to change-queue.
+- code_executor(): Execute changes from queue in sandbox.
+- change_sandbox(task): Create isolated sandbox for change.
+- control_plane_self_check(): Check all critical scripts exist.
+- daily_check(): Disk/memory/load/service status.
+- closed_loop_maintenance(): Full maintenance cycle.

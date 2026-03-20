@@ -1,0 +1,21 @@
+{
+  "name": "Assembler Whitebox Analysis",
+  "description": "White-box source code analysis: index → path extraction → attack planning → correlation → evidence cards.",
+  "nodes": [
+    {"id": "source_input", "type": "agent", "data": {"label": "Source Code Input"}},
+    {"id": "index", "type": "function_node", "data": {"label": "Code Index Build", "script": "code-index-build.sh"}},
+    {"id": "paths", "type": "function_node", "data": {"label": "Path Extraction", "script": "code-path-extract.sh"}},
+    {"id": "attack_plan", "type": "function_node", "data": {"label": "Attack Path Planning", "script": "attack-path-planner.sh"}},
+    {"id": "correlate", "type": "function_node", "data": {"label": "Static-Dynamic Correlation", "script": "candidate-correlator.sh"}},
+    {"id": "evidence", "type": "function_node", "data": {"label": "Evidence Cards", "script": "whitebox-evidence-cards.sh"}},
+    {"id": "followup", "type": "function_node", "data": {"label": "Follow-up Queue", "script": "queue-whitebox-followups.sh"}}
+  ],
+  "edges": [
+    {"source": "source_input", "target": "index"},
+    {"source": "index", "target": "paths"},
+    {"source": "paths", "target": "attack_plan"},
+    {"source": "attack_plan", "target": "correlate"},
+    {"source": "correlate", "target": "evidence"},
+    {"source": "evidence", "target": "followup"}
+  ]
+}

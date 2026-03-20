@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PayloadKnowledgebaseCatalog",
+  "type": "object",
+  "required": [
+    "version",
+    "generated_at",
+    "generator",
+    "sources",
+    "categories",
+    "entries"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "generator": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "object",
+      "required": [
+        "learning_files",
+        "promoted_skill_files",
+        "promoted_script_files",
+        "entry_counts_by_kind"
+      ],
+      "properties": {
+        "learning_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "promoted_skill_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "promoted_script_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "entry_counts_by_kind": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "entry_count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "entry_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "top_level_category",
+        "top_level_label",
+        "tags",
+        "summary",
+        "principle",
+        "steps",
+        "commands",
+        "variables",
+        "attack_chain",
+        "defenses",
+        "references",
+        "related_files",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "learning",
+            "skill",
+            "script"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "top_level_category": {
+          "type": "string"
+        },
+        "top_level_label": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "principle": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attack_chain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defenses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "file"
+          ],
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "platform": {
+              "type": "string"
+            },
+            "author": {
+              "type": "string"
+            },
+            "published_at": {
+              "type": "string"
+            },
+            "credibility": {
+              "type": "string"
+            },
+            "worth_reproducing": {
+              "type": "string"
+            },
+            "worth_promoting": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "install_suggestion": {
+          "type": "object",
+          "properties": {
+            "plugin_name": {
+              "type": "string"
+            },
+            "source_dir": {
+              "type": "string"
+            },
+            "plugin_manifest": {
+              "type": "string"
+            },
+            "marketplace": {
+              "type": "string"
+            },
+            "recommended_mode": {
+              "type": "string"
+            },
+            "install_hint": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "trigger_suggestion": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "explicit_keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "implicit_intents": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

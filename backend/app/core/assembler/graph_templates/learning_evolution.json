@@ -1,0 +1,21 @@
+{
+  "name": "Assembler Learning Evolution",
+  "description": "Intelligence gathering → digest → distillation → skill promotion → weekly review.",
+  "nodes": [
+    {"id": "hunt", "type": "agent", "data": {"label": "Intelligence Gathering", "skill": "assembler-knowledge-evolution"}},
+    {"id": "digest", "type": "function_node", "data": {"label": "Learning Digest"}},
+    {"id": "distill", "type": "function_node", "data": {"label": "Knowledge Distillation"}},
+    {"id": "propose", "type": "function_node", "data": {"label": "Innovation Proposal"}},
+    {"id": "promote", "type": "function_node", "data": {"label": "Skill Promotion"}},
+    {"id": "review", "type": "function_node", "data": {"label": "Weekly Review"}},
+    {"id": "sync", "type": "function_node", "data": {"label": "Long-term Sync"}}
+  ],
+  "edges": [
+    {"source": "hunt", "target": "digest"},
+    {"source": "digest", "target": "distill"},
+    {"source": "distill", "target": "propose"},
+    {"source": "propose", "target": "promote"},
+    {"source": "promote", "target": "review"},
+    {"source": "review", "target": "sync"}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Assembler Autonomous Loop",
+  "description": "Self-governing control loop: goal planning → task graph → kernel advisory → execution → evaluation.",
+  "nodes": [
+    {"id": "trigger", "type": "agent", "data": {"label": "Scheduler Tick"}},
+    {"id": "goal_plan", "type": "function_node", "data": {"label": "Goal Planning"}},
+    {"id": "task_graph", "type": "function_node", "data": {"label": "Task Graph Build"}},
+    {"id": "kernel_advise", "type": "function_node", "data": {"label": "Kernel Advisory"}},
+    {"id": "execute", "type": "function_node", "data": {"label": "Change Execution"}},
+    {"id": "debate", "type": "agent", "data": {"label": "Debate Review", "skill": "assembler-debate-system"}},
+    {"id": "eval", "type": "function_node", "data": {"label": "Meta Evaluation"}},
+    {"id": "gate", "type": "condition", "data": {"label": "Release Gate"}},
+    {"id": "promote", "type": "direct_reply", "data": {"label": "Promote"}},
+    {"id": "hold", "type": "direct_reply", "data": {"label": "Hold"}}
+  ],
+  "edges": [
+    {"source": "trigger", "target": "goal_plan"},
+    {"source": "goal_plan", "target": "task_graph"},
+    {"source": "task_graph", "target": "kernel_advise"},
+    {"source": "kernel_advise", "target": "debate"},
+    {"source": "debate", "target": "execute"},
+    {"source": "execute", "target": "eval"},
+    {"source": "eval", "target": "gate"},
+    {"source": "gate", "target": "promote", "label": "pass"},
+    {"source": "gate", "target": "hold", "label": "hold"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Assembler Report Generation",
+  "description": "Evidence collection → report gating → priority ranking → rendering → evidence merging.",
+  "nodes": [
+    {"id": "evidence", "type": "agent", "data": {"label": "Evidence Collection"}},
+    {"id": "gate", "type": "function_node", "data": {"label": "Report Gate"}},
+    {"id": "prioritize", "type": "function_node", "data": {"label": "Priority Ranking"}},
+    {"id": "render", "type": "function_node", "data": {"label": "Report Rendering", "skill": "assembler-report-engine"}},
+    {"id": "merge", "type": "function_node", "data": {"label": "Evidence Merge"}},
+    {"id": "output", "type": "direct_reply", "data": {"label": "Final Report"}}
+  ],
+  "edges": [
+    {"source": "evidence", "target": "gate"},
+    {"source": "gate", "target": "prioritize"},
+    {"source": "prioritize", "target": "render"},
+    {"source": "render", "target": "merge"},
+    {"source": "merge", "target": "output"}
+  ]
+}

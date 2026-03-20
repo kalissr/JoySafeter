@@ -1,0 +1,23 @@
+{
+  "name": "Assembler Vulnerability Verification Chain",
+  "description": "Finding → triage → policy check → exploit execution → browser confirmation → report gate.",
+  "nodes": [
+    {"id": "finding_input", "type": "agent", "data": {"label": "Finding Input"}},
+    {"id": "triage", "type": "function_node", "data": {"label": "Triage Gate", "skill": "assembler-triage-policy"}},
+    {"id": "policy", "type": "function_node", "data": {"label": "Policy Check"}},
+    {"id": "exploit", "type": "function_node", "data": {"label": "Exploit Runner"}},
+    {"id": "browser", "type": "function_node", "data": {"label": "Browser Verify", "skill": "assembler-visual-verify"}},
+    {"id": "report_gate", "type": "condition", "data": {"label": "Report Gate"}},
+    {"id": "confirmed", "type": "direct_reply", "data": {"label": "Confirmed Finding"}},
+    {"id": "filtered", "type": "direct_reply", "data": {"label": "Filtered"}}
+  ],
+  "edges": [
+    {"source": "finding_input", "target": "triage"},
+    {"source": "triage", "target": "policy"},
+    {"source": "policy", "target": "exploit"},
+    {"source": "exploit", "target": "browser"},
+    {"source": "browser", "target": "report_gate"},
+    {"source": "report_gate", "target": "confirmed", "label": "pass"},
+    {"source": "report_gate", "target": "filtered", "label": "fail"}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Assembler Recon Pipeline",
+  "description": "Full reconnaissance: subdomain → HTTP probe → port scan → nuclei → API inventory → FOFA enrichment → report.",
+  "nodes": [
+    {"id": "target_input", "type": "agent", "data": {"label": "Target Domain"}},
+    {"id": "subdomain", "type": "function_node", "data": {"label": "Subdomain Enumeration", "tool": "subfinder"}},
+    {"id": "http_probe", "type": "function_node", "data": {"label": "HTTP Probing", "tool": "httpx"}},
+    {"id": "port_scan", "type": "function_node", "data": {"label": "Port Scanning", "tool": "naabu"}},
+    {"id": "nuclei_scan", "type": "function_node", "data": {"label": "Nuclei Scan", "tool": "nuclei"}},
+    {"id": "api_inventory", "type": "function_node", "data": {"label": "API Inventory"}},
+    {"id": "js_mining", "type": "agent", "data": {"label": "JS Endpoint Mining", "skill": "assembler-js-deep-recon"}},
+    {"id": "fofa", "type": "function_node", "data": {"label": "FOFA Enrichment"}},
+    {"id": "report", "type": "function_node", "data": {"label": "Pipeline Report"}}
+  ],
+  "edges": [
+    {"source": "target_input", "target": "subdomain"},
+    {"source": "subdomain", "target": "http_probe"},
+    {"source": "http_probe", "target": "port_scan"},
+    {"source": "http_probe", "target": "nuclei_scan"},
+    {"source": "http_probe", "target": "api_inventory"},
+    {"source": "http_probe", "target": "js_mining"},
+    {"source": "http_probe", "target": "fofa"},
+    {"source": "port_scan", "target": "report"},
+    {"source": "nuclei_scan", "target": "report"},
+    {"source": "api_inventory", "target": "report"},
+    {"source": "js_mining", "target": "report"},
+    {"source": "fofa", "target": "report"}
+  ]
+}
